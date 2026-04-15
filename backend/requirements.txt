@@ -20,7 +20,7 @@ pydantic==2.5.3
 pydantic-settings==2.1.0
 
 # Async Support
-aiofiles==23.2.1
+aiofiles==25.1.0
 httpx==0.26.0
 
 # Cloud Storage (optional)
