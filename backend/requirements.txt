@@ -16,7 +16,7 @@ passlib[bcrypt]==1.7.4
 python-dotenv==1.0.0
 
 # Data Validation
-pydantic==2.5.3
+pydantic==2.13.1
 pydantic-settings==2.1.0
 
 # Async Support
