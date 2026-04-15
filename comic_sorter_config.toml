@@ -1,0 +1,471 @@
+# Comic Book Sorter v3.0.0 - Modern Configuration
+# Format: TOML (Tom's Obvious, Minimal Language)
+# Validation: Pydantic models with type checking
+# Environment Override: Use COMIC_SORTER_* prefix (e.g., COMIC_SORTER_OPERATION_MODE=copy)
+
+# =============================================================================
+# GENERAL SETTINGS
+# =============================================================================
+
+[general]
+# Application name and version (auto-populated)
+app_name = "Comic Book Sorter"
+version = "3.0.0"
+
+# Operation mode: "move" or "copy"
+# - move: Relocate files to destination (faster, modifies source)
+# - copy: Duplicate files to destination (safer, preserves source)
+operation_mode = "move"
+
+# Logging level: "DEBUG" | "INFO" | "WARNING" | "ERROR" | "CRITICAL"
+log_level = "INFO"
+
+# Log file location (null = console only)
+log_file = "comic_sorter.log"
+
+# Number of worker threads for parallel operations
+# 0 = auto-detect CPU count
+max_workers = 0
+
+# Enable dry-run mode by default (preview without changes)
+dry_run = false
+
+# =============================================================================
+# FILE SCANNING
+# =============================================================================
+
+[scanning]
+# File formats to process
+formats = ["cbz", "cbr", "pdf", "epub", "cb7", "cbt"]
+
+# Recursive directory traversal
+recursive = true
+
+# Follow symbolic links
+follow_symlinks = false
+
+# Hidden files/directories handling
+include_hidden = false
+
+# Exclude patterns (glob syntax)
+exclude_patterns = [
+    "**/.*",           # Hidden files
+    "**/__MACOSX/**",  # macOS metadata
+    "**/Thumbs.db",    # Windows thumbnails
+    "**/.DS_Store",    # macOS metadata
+]
+
+# Minimum file size in bytes (0 = no minimum)
+min_file_size = 1024  # 1 KB
+
+# Maximum file size in bytes (0 = no maximum)
+max_file_size = 0
+
+# Progress bar settings
+[scanning.progress]
+enabled = true
+style = "smooth"  # "smooth" | "ascii" | "unicode"
+update_interval_ms = 100
+
+# =============================================================================
+# FILENAME NORMALIZATION
+# =============================================================================
+
+[normalization]
+# Enable normalization pipeline
+enabled = true
+
+# Remove leading numbers (e.g., "001_Batman" -> "Batman")
+remove_leading_numbers = true
+
+# Replace special characters with spaces
+replace_special_chars = true
+
+# Characters to replace (maps to single space)
+special_char_replacements = ["_", ".", "-", ","]
+
+# Collapse multiple spaces into one
+collapse_spaces = true
+
+# Move trailing numbers to end (e.g., "Batman 2020 001" -> "Batman 001 2020")
+move_numbers_to_end = true
+
+# Pad issue numbers with zeros
+pad_numbers = true
+padding_width = 3  # "1" -> "001"
+
+# Remove common prefixes
+remove_prefixes = ["scans_daily", "comixology", "marvel", "dc"]
+
+# Normalize case
+normalize_case = "title"  # "title" | "lower" | "upper" | "none"
+
+# Cache settings
+[normalization.cache]
+enabled = true
+max_entries = 10000
+ttl_seconds = 3600  # 1 hour
+
+# =============================================================================
+# FILE GROUPING
+# =============================================================================
+
+[grouping]
+# Algorithm: "simple" | "union_find" | "word_based" | "ml_based"
+# - simple: Exact prefix matching (fastest)
+# - union_find: Disjoint set with path compression
+# - word_based: Word overlap similarity (most accurate for comics)
+# - ml_based: Sentence transformers + clustering (experimental)
+algorithm = "word_based"
+
+# Similarity threshold (0.0 - 1.0)
+# Higher = stricter grouping (fewer, more precise groups)
+# Lower = looser grouping (more groups, may include unrelated files)
+threshold = 0.6
+
+# Minimum files per group (groups with fewer files are ungrouped)
+min_group_size = 2
+
+# Maximum files per group (split large groups)
+max_group_size = 500
+
+# Word-based algorithm settings
+[grouping.word_based]
+# Minimum word length to consider
+min_word_length = 3
+
+# Common words to ignore
+stopwords = ["the", "a", "an", "of", "and", "or", "but", "in", "on", "at", "to", "for"]
+
+# Use fuzzy matching for words
+fuzzy_matching = true
+fuzzy_threshold = 0.85
+
+# ML-based algorithm settings
+[grouping.ml_based]
+# Model name (Hugging Face)
+model = "sentence-transformers/all-MiniLM-L6-v2"
+
+# Clustering algorithm: "hierarchical" | "kmeans" | "dbscan"
+clustering = "hierarchical"
+
+# Number of clusters (0 = auto-detect)
+n_clusters = 0
+
+# Cache embeddings (significantly faster on re-runs)
+cache_embeddings = true
+cache_path = ".comic_sorter_cache/embeddings"
+
+# =============================================================================
+# METADATA EXTRACTION
+# =============================================================================
+
+[metadata]
+# Enable metadata extraction
+enabled = true
+
+# Metadata sources (in priority order)
+sources = ["comicinfo", "filename", "epub_opf", "pdf_info"]
+
+# Extract cover images
+extract_covers = true
+cover_output_dir = "covers"
+
+# Cover thumbnail settings
+[metadata.covers]
+generate_thumbnails = true
+thumbnail_size = [300, 450]  # [width, height]
+thumbnail_format = "webp"    # "webp" | "jpeg" | "png"
+thumbnail_quality = 85       # 1-100
+
+# ComicInfo.xml settings
+[metadata.comicinfo]
+# Fields to extract (empty = all)
+fields = [
+    "Series",
+    "Number",
+    "Volume",
+    "Title",
+    "Summary",
+    "Publisher",
+    "PublishDate",
+    "Writer",
+    "Artist",
+    "Genre",
+    "PageCount",
+]
+
+# Create ComicInfo.xml if missing
+auto_generate = false
+
+# PDF metadata settings
+[metadata.pdf]
+# Extract text for content analysis
+extract_text = false
+max_text_length = 10000
+
+# EPUB metadata settings
+[metadata.epub]
+# Parse OPF manifest
+parse_manifest = true
+
+# Extract cover from content
+extract_cover = true
+
+# Cache settings
+[metadata.cache]
+enabled = true
+max_entries = 5000
+ttl_seconds = 7200  # 2 hours
+
+# =============================================================================
+# DATABASE
+# =============================================================================
+
+[database]
+# Database type: "sqlite" | "postgres" | "mysql"
+type = "sqlite"
+
+# SQLite settings
+[database.sqlite]
+path = "comic_sorter.db"
+# Connection pool size
+pool_size = 5
+# Timeout in seconds
+timeout = 30.0
+# Enable WAL mode (faster concurrent access)
+wal_mode = true
+
+# PostgreSQL settings (if type = "postgres")
+[database.postgres]
+host = "localhost"
+port = 5432
+database = "comic_sorter"
+user = "comic_user"
+password = ""  # Use environment variable COMIC_SORTER_DB_PASSWORD
+
+# Connection pool settings
+[database.pool]
+min_size = 2
+max_size = 10
+max_queries = 50000
+max_inactive_time = 300  # 5 minutes
+
+# Automatic cleanup
+[database.maintenance]
+# Vacuum database on startup
+auto_vacuum = true
+# Delete old records after N days (0 = never)
+retention_days = 90
+
+# =============================================================================
+# DUPLICATE DETECTION
+# =============================================================================
+
+[duplicates]
+# Enable duplicate detection
+enabled = true
+
+# Detection methods (in priority order)
+methods = ["hash", "perceptual", "metadata"]
+
+# Hash-based detection
+[duplicates.hash]
+# Algorithm: "md5" | "sha1" | "sha256" | "xxhash"
+algorithm = "xxhash"  # Fastest
+# Cache hashes in database
+cache_hashes = true
+
+# Perceptual hashing (image similarity)
+[duplicates.perceptual]
+# Algorithm: "dhash" | "phash" | "ahash" | "whash"
+algorithm = "phash"
+# Hamming distance threshold (0-64, lower = more similar)
+threshold = 5
+# Compare covers only (faster)
+covers_only = true
+
+# Metadata-based detection
+[duplicates.metadata]
+# Fields to compare
+compare_fields = ["series", "number", "volume", "publisher"]
+# Fuzzy matching threshold
+fuzzy_threshold = 0.9
+
+# =============================================================================
+# OPERATIONS & HISTORY
+# =============================================================================
+
+[operations]
+# Enable operation logging
+log_operations = true
+
+# Operation history file
+history_file = "comic_sorter_history.json"
+
+# Enable undo/redo support
+enable_undo = true
+
+# Maximum undo history size
+max_undo_stack = 100
+
+# Confirmation prompts
+[operations.prompts]
+# Prompt before destructive operations
+confirm_delete = true
+confirm_overwrite = true
+confirm_bulk_operations = true
+# Auto-confirm threshold (files)
+auto_confirm_below = 10
+
+# Backup settings
+[operations.backup]
+# Create backups before destructive operations
+enabled = true
+backup_dir = ".comic_sorter_backups"
+# Maximum backup age in days
+retention_days = 30
+# Compression: "none" | "zip" | "tar.gz"
+compression = "zip"
+
+# =============================================================================
+# BATCH PROCESSING
+# =============================================================================
+
+[batch]
+# Enable batch mode (process multiple directories)
+enabled = false
+
+# Batch input file (JSON/YAML with directory list)
+input_file = "batch_config.json"
+
+# Parallel batch processing
+parallel = true
+max_parallel_batches = 4
+
+# Continue on error
+continue_on_error = true
+
+# Batch reporting
+[batch.reporting]
+# Generate HTML report
+html_report = true
+report_output = "batch_report.html"
+
+# Send email notifications
+email_notifications = false
+email_recipients = []
+
+# =============================================================================
+# OUTPUT & ORGANIZATION
+# =============================================================================
+
+[output]
+# Directory structure template (uses Python format strings)
+# Available variables: {series}, {volume}, {year}, {publisher}, {genre}
+structure = "{series}/{series} Vol.{volume}"
+
+# Filename template
+# Available: {series}, {number}, {volume}, {title}, {year}, {ext}
+filename = "{series} #{number} - {title}.{ext}"
+
+# Create series.json metadata files
+create_series_metadata = true
+
+# Create index.html for browsing
+create_html_index = true
+
+# Handling of existing files
+[output.conflicts]
+# Strategy: "skip" | "overwrite" | "rename" | "prompt"
+strategy = "rename"
+
+# Rename pattern (if strategy = "rename")
+rename_pattern = "{filename} ({counter})"
+
+# =============================================================================
+# PERFORMANCE & OPTIMIZATION
+# =============================================================================
+
+[performance]
+# Enable all optimizations
+optimizations_enabled = true
+
+# Async I/O settings
+[performance.async_io]
+# Buffer size for file operations (bytes)
+buffer_size = 65536  # 64 KB
+
+# Maximum concurrent file operations
+max_concurrent_files = 50
+
+# Memory management
+[performance.memory]
+# Maximum memory usage in MB (0 = unlimited)
+max_memory_mb = 0
+
+# Enable memory profiling
+profile_memory = false
+
+# Garbage collection tuning
+gc_threshold = [700, 10, 10]
+
+# =============================================================================
+# PROFILES
+# =============================================================================
+
+# Profiles allow quick switching between configurations
+# Use: --profile speed, --profile quality, --profile conservative
+
+[profiles.speed]
+# Fast processing, minimal features
+grouping.algorithm = "simple"
+metadata.enabled = false
+duplicates.enabled = false
+normalization.cache.enabled = true
+performance.async_io.max_concurrent_files = 100
+
+[profiles.quality]
+# Maximum accuracy, slower processing
+grouping.algorithm = "ml_based"
+metadata.enabled = true
+metadata.extract_covers = true
+duplicates.enabled = true
+duplicates.methods = ["hash", "perceptual", "metadata"]
+
+[profiles.conservative]
+# Safe defaults, always prompt
+general.operation_mode = "copy"
+general.dry_run = true
+operations.prompts.confirm_delete = true
+operations.prompts.confirm_overwrite = true
+operations.backup.enabled = true
+
+[profiles.minimal]
+# Minimal processing, organize only
+normalization.enabled = true
+metadata.enabled = false
+duplicates.enabled = false
+grouping.algorithm = "simple"
+operations.log_operations = false
+
+# =============================================================================
+# DEVELOPER OPTIONS
+# =============================================================================
+
+[dev]
+# Enable debug mode
+debug = false
+
+# Verbose logging
+verbose = false
+
+# Performance profiling
+profile_performance = false
+profile_output = "performance_profile.json"
+
+# Type checking (requires mypy)
+strict_types = true
+
+# Enable experimental features
+enable_experimental = false

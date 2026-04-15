@@ -1,0 +1,70 @@
+# Coverage.py Configuration
+# https://coverage.readthedocs.io/
+
+[run]
+# Source code to measure coverage for
+source = comic_sorter.py
+
+# Files to omit from coverage
+omit = 
+    test_*.py
+    */tests/*
+    */__pycache__/*
+    */site-packages/*
+    archive/*
+    docs/*
+
+# Branch coverage in addition to statement coverage
+branch = True
+
+# Parallel mode for concurrent testing
+parallel = False
+
+[report]
+# Regexes for lines to exclude from consideration
+exclude_lines =
+    # Have to re-enable the standard pragma
+    pragma: no cover
+    
+    # Don't complain about missing debug-only code
+    def __repr__
+    
+    # Don't complain if tests don't hit defensive assertion code
+    raise AssertionError
+    raise NotImplementedError
+    
+    # Don't complain if non-runnable code isn't run
+    if __name__ == .__main__.:
+    if __name__ == "__main__":
+    
+    # Don't complain about type checking code
+    if TYPE_CHECKING:
+    if typing.TYPE_CHECKING:
+    
+    # Don't complain about abstract methods
+    @abc.abstractmethod
+    @abstractmethod
+
+# Show line numbers of statements that weren't executed
+show_missing = True
+
+# Number of digits for coverage percentage
+precision = 1
+
+# Sort the coverage report
+sort = Cover
+
+[html]
+# Directory for HTML output
+directory = htmlcov
+
+# Title for HTML report
+title = Comic Sorter Coverage Report
+
+[xml]
+# Output file for XML report
+output = coverage.xml
+
+[json]
+# Output file for JSON report
+output = coverage.json

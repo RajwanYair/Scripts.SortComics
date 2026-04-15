@@ -1,0 +1,65 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-8.4.2, pluggy-1.6.0
+rootdir: c:\Users\ryair\OneDrive - Intel Corporation\Documents\MyScripts\Scripts.SortComics
+configfile: pyproject.toml
+plugins: anyio-4.11.0, hypothesis-6.148.2, asyncio-1.2.0, cov-7.0.0, mock-3.15.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 116 items
+
+tests\test_normalizer.py ................................                [ 27%]
+tests\test_scanner.py ......F
+
+================================== FAILURES ===================================
+_____________ TestRecursiveScanning.test_recursive_finds_subdirs ______________
+
+self = <test_scanner.TestRecursiveScanning object at 0x0000026EB4A38B90>
+mock_config = ComicSorterConfig(mode=move, algorithm=word_based, workers=8)
+test_files = WindowsPath('C:/Users/ryair/AppData/Local/Temp/pytest-of-ryair/pytest-17/test_recursive_finds_subdirs0')
+
+    @pytest.mark.asyncio
+    async def test_recursive_finds_subdirs(self, mock_config, test_files):
+        """Test that recursive scan finds files in subdirectories."""
+>       mock_config.config['recursive'] = True
+        ^^^^^^^^^^^^^^^^^^
+
+tests\test_scanner.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ComicSorterConfig(mode=move, algorithm=word_based, workers=8)
+item = 'config'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'ComicSorterConfig' object has no attribute 'config'
+
+..\..\..\..\AppData\Roaming\Python\Python314\site-packages\pydantic\main.py:1026: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_scanner.py::TestRecursiveScanning::test_recursive_finds_subdirs
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+======================== 1 failed, 38 passed in 6.94s =========================

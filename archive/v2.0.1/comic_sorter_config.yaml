@@ -1,0 +1,420 @@
+# Comic Book Sorter - Configuration File
+# ========================================
+# Edit this file to customize the behavior of the comic sorter
+# All settings here define the DEFAULT values shown in --help
+
+# Operation Settings
+# ------------------
+operation:
+  # Mode: move, copy, rename, decrypt, convert
+  mode: move
+
+  # Enable demo/dry-run mode (simulate without making changes)
+  demo: false
+
+  # Similarity threshold for grouping files (0-100)
+  # Higher = more strict matching
+  threshold: 85
+
+  # Grouping method: simple, union_find, word_based
+  # - simple: Basic similarity comparison
+  # - union_find: More sophisticated pairing
+  # - word_based: Most accurate, semantic understanding (recommended)
+  grouping_method: word_based
+
+# File Settings
+# -------------
+files:
+  # File extensions to process (case-insensitive)
+  # Comics
+  comic_extensions:
+    - .cbz
+    - .cbr
+    - .cb7
+    - .cbt
+    - .cba
+
+  # Ebooks
+  ebook_extensions:
+    - .epub
+    - .mobi
+    - .azw
+    - .kfx
+    - .fb2
+    - .lit
+    - .ibooks
+    - .txt
+
+  # Documents
+  document_extensions:
+    - .pdf
+    - .docx
+    - .doc
+    - .xlsx
+    - .xls
+    - .pptx
+    - .ppt
+    - .odt
+    - .ods
+    - .odp
+    - .rtf
+
+  # Archives
+  archive_extensions:
+    - .zip
+    - .rar
+    - .7z
+
+  # Google Office (stub support)
+  google_office_extensions:
+    - .gdoc
+    - .gsheet
+    - .gslides
+
+# Normalization Settings
+# ----------------------
+normalization:
+  # Enable translation of non-English text to English
+  translate: false
+
+  # Remove leading numbers from filenames
+  remove_leading_numbers: true
+
+  # Move numbers in filename to end and pad to 4 digits
+  # Example: "Batman 5.cbz" -> "Batman_0005.cbz"
+  #          "Spider-Man Vol 2 #15.cbr" -> "Spider_Man_Vol_0002_0015.cbr"
+  move_numbers_to_end: true
+
+  # Replace special characters with underscores
+  replace_special_chars: true
+
+  # Collapse multiple underscores into one
+  collapse_underscores: true
+
+  # Remove single letter prefixes from directory/file names for better readability
+  # Example: "a_dir_name" -> "dir_name"
+  #          "x_files" -> "files"
+  # Note: Only removes if there's content after the underscore
+  remove_single_letter_prefix: true
+
+  # Unwanted prefixes to remove from group names
+  unwanted_prefixes:
+    - arhp_club_
+    - chapter_
+
+  # Unwanted postfixes to remove from group names
+  unwanted_postfixes:
+    - _epub
+    - _pdf
+    - _cbr
+    - _cbz
+    - _zip
+    - _rar
+
+# Duplicate Detection
+# -------------------
+duplicates:
+  # Enable duplicate detection
+  enabled: false
+
+  # Action for duplicates: report, move
+  action: report
+
+  # Directory to move duplicate files (relative to destination)
+  duplicates_dir: _duplicates
+
+# Format Conversion (v1.6.0)
+# --------------------------
+format_conversion:
+  # Enable format conversion
+  enabled: false
+
+  # Target format for conversion (e.g., .pdf, .cbz)
+  # Leave empty to disable automatic conversion
+  target_format: ""
+
+  # Resolve format duplicates (keep smallest file)
+  # When multiple formats of same file exist, keep the smallest
+  resolve_duplicates: false
+
+  # Directory for archived duplicate formats (relative to destination)
+  archive_dir: _format_archives
+
+  # Supported conversions:
+  # - CBR -> PDF (requires: unrar, img2pdf)
+  # - CBZ -> PDF (requires: img2pdf)
+  # - EPUB -> PDF (requires: calibre ebook-convert)
+  # - MOBI -> PDF (requires: calibre ebook-convert)
+
+# Metadata & Series Detection (v1.7.0)
+# -------------------------------------
+metadata:
+  # Enable metadata extraction from comic files
+  extract_metadata: true
+
+  # Extract covers from comic files
+  extract_covers: false
+
+  # Directory for extracted covers (relative to destination)
+  covers_dir: _covers
+
+  # Create thumbnails of covers
+  create_thumbnails: false
+
+  # Thumbnail size (width, height)
+  thumbnail_size: [200, 300]
+
+  # Use series detection for smarter grouping
+  use_series_detection: true
+
+  # Grouping mode: filename (default) or metadata
+  # - filename: Group by filename similarity
+  # - metadata: Group by extracted metadata (series, publisher)
+  grouping_mode: filename
+
+  # Database settings
+  database:
+    # Enable database tracking of processed files
+    enabled: false
+
+    # Database file path (relative to script location)
+    db_path: comic_sorter.db
+
+    # Auto-save metadata for all processed files
+    auto_save: false
+
+# Advanced Features
+# -----------------
+advanced:
+  # Skip groups with only one file
+  skip_singletons: true
+
+  # Remove empty directories after processing
+  prune_empty_dirs: true
+
+  # Enable metadata extraction (requires ExifTool)
+  extract_metadata: false
+
+  # Enable extension renaming based on metadata
+  ext_rename: false
+
+  # Password for decryption (leave empty if not needed)
+  password: ""
+
+  # Minimum file size to process in bytes (0 = no minimum)
+  min_file_size: 0
+
+  # Maximum filename length (characters)
+  max_filename_length: 255
+
+  # Enable checkpoint/resume support
+  use_checkpoints: false
+
+  # Show progress bars (requires tqdm)
+  show_progress: true
+
+# Performance Settings
+# --------------------
+performance:
+  # Maximum number of parallel workers (0 = auto-detect)
+  max_workers: 0
+
+  # Force use of specific executor: auto, process, thread
+  # - auto: Detect based on system (GPU presence)
+  # - process: Use ProcessPoolExecutor (CPU-heavy tasks)
+  # - thread: Use ThreadPoolExecutor (I/O-heavy tasks)
+  executor_type: auto
+
+  # Enable normalization result caching (improves performance 30-50%)
+  cache_normalizations: true
+
+  # Batch size for processing operations
+  batch_size: 100
+
+# Logging Settings
+# ----------------
+logging:
+  # Enable verbose output
+  verbose: false
+
+  # Log files to create (stored in destination directory)
+  log_files:
+    main: run.log
+    singletons: single_file_groups.log
+    extensions: ext_rename.log
+    duplicates: duplicates.log
+
+  # Number of old logs to keep (rotation)
+  max_log_backups: 5
+
+# External Tools
+# --------------
+# Paths to external tools (leave empty to use system PATH)
+external_tools:
+  qpdf: "" # For PDF decryption
+  msoffcrypto: "" # For Office file decryption
+  7z: "" # For archive handling
+  exiftool: "" # For metadata extraction
+  soffice: "" # LibreOffice for conversions
+
+# Operation Logging (v1.10.0)
+# ---------------------------
+operation_logging:
+  # Enable operation logging
+  enabled: false
+
+  # Log file path (relative to destination or absolute)
+  log_file: operations.log
+
+  # Use JSON format (true) or text format (false)
+  json_mode: false
+
+  # Maximum operations to keep in history
+  max_history: 1000
+
+  # Auto-save summary after operations
+  save_summary: true
+
+  # Summary file path
+  summary_file: operation_summary.txt
+
+# Processing Statistics (v1.10.0)
+# --------------------------------
+statistics:
+  # Enable real-time processing statistics
+  enabled: true
+
+  # Print summary at end of operations
+  print_summary: true
+
+  # Track processing times
+  track_timing: true
+
+  # Track file sizes
+  track_sizes: true
+
+# Operation History & Undo (v1.11.0)
+# -----------------------------------
+operation_history:
+  # Enable operation history tracking
+  enabled: true
+
+  # History file path (default: ~/.comic_sorter_history.json)
+  history_file: ""
+
+  # Maximum operations to keep in history
+  max_history: 1000
+
+  # Auto-save history after each operation
+  auto_save: true
+
+# Operation Queue (v1.11.0)
+# --------------------------
+operation_queue:
+  # Enable operation queueing
+  enabled: false
+
+  # Default priority for operations (0-10, higher = earlier)
+  default_priority: 5
+
+  # Auto-sort queue by priority
+  auto_sort: true
+
+  # Enable dry-run mode by default
+  dry_run: false
+
+# Configuration Profiles (v1.11.0)
+# ---------------------------------
+profiles:
+  # Enable profile management
+  enabled: false
+
+  # Profile directory (default: ~/.comic_sorter_profiles)
+  profile_dir: ""
+
+  # Default profile to use
+  default_profile: default
+
+  # Auto-load profile on startup
+  auto_load: false
+
+# ComicInfo.xml Generation (v1.8.0)
+# ----------------------------------
+comicinfo:
+  # Auto-generate ComicInfo.xml for CBZ files
+  auto_generate: false
+
+  # Force regenerate even if ComicInfo.xml exists
+  force_regenerate: false
+
+  # Extract metadata from filenames
+  extract_from_filename: true
+
+  # Include page count
+  include_page_count: true
+
+  # Default publisher (if not detected)
+  default_publisher: "Unknown"
+
+  # Default format
+  default_format: "Comic"
+
+# PDF to Comic Conversion (v1.8.0)
+# ---------------------------------
+# Convert PDF files to comic book archives (CBZ/CBR)
+# CBZ is recommended: faster, better compatibility, no external tools needed
+pdf_conversion:
+  # Enable PDF to comic archive conversion
+  enabled: false
+
+  # Target format: cbz (recommended) or cbr
+  # CBZ: ZIP-based, faster, universal compatibility, no external tools
+  # CBR: RAR-based, requires unrar, slightly better compression
+  target_format: cbz
+
+  # Skip incomplete series (missing chapters)
+  skip_incomplete: true
+
+  # Allow conversion with gaps if skip_incomplete is false
+  allow_gaps: false
+
+  # Output directory for converted files (relative to destination)
+  output_dir: converted_comics
+
+  # Image quality (1-100, higher = better quality, larger file)
+  image_quality: 95
+
+  # DPI for PDF conversion (300 = print quality, 150 = screen quality)
+  dpi: 300
+
+  # Compression level (0-9, higher = better compression, slower)
+  # Only applies to CBZ (ZIP compression)
+  compression_level: 6
+
+  # Use RAR compression (legacy option, requires WinRAR/unrar)
+  # Deprecated: Use target_format: cbr instead
+  use_rar: false
+
+# Batch PDF Processing (v1.9.0)
+# ------------------------------
+batch_processing:
+  # Enable batch processing for directories
+  enabled: false
+
+  # Auto-process all subdirectories
+  recursive: false
+
+  # Generate detailed reports
+  generate_reports: true
+
+  # Report output format: text, json, both
+  report_format: text
+
+  # Report output directory
+  report_dir: batch_reports
+
+  # Group PDFs by series before processing
+  auto_group_series: true
+
+  # Minimum files required for series detection
+  min_series_files: 2

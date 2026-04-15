@@ -1,0 +1,40 @@
+# Web Interface Backend Requirements
+# Comic Book Sorter v2.1.0
+
+# Core Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# WebSocket Support
+websockets==12.0
+python-socketio==5.11.0
+
+# CORS & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.0
+
+# Data Validation
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Async Support
+aiofiles==23.2.1
+httpx==0.26.0
+
+# Cloud Storage (optional)
+google-api-python-client==2.115.0
+google-auth-httplib2==0.2.0
+google-auth-oauthlib==1.2.0
+dropbox==11.36.2
+boto3==1.34.34
+
+# Import comic_sorter.py dependencies
+# (These should already be installed, but listed for completeness)
+# PyYAML>=6.0
+# tqdm>=4.66.0
+# rarfile>=4.1
+# Pillow>=10.0.0
+# fitz (PyMuPDF)>=1.23.0
+# ebooklib>=0.18

@@ -1,0 +1,26 @@
+# Add to backend/.dockerignore
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.env
+.env.local
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+uploads/
+temp/
+*.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store

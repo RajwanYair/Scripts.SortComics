@@ -1,0 +1,473 @@
+test_clean_series_name (__main__.TestBatchPDFProcessor.test_clean_series_name)
+Test series name cleaning. ... ok
+test_generate_report (__main__.TestBatchPDFProcessor.test_generate_report)
+Test report generation. ... ok
+test_group_by_series (__main__.TestBatchPDFProcessor.test_group_by_series)
+Test grouping PDF files by series name. ... ok
+test_process_empty_directory (__main__.TestBatchPDFProcessor.test_process_empty_directory)
+Test processing directory with no PDFs. ... ok
+test_processor_initialization (__main__.TestBatchPDFProcessor.test_processor_initialization)
+Test processor initializes correctly. ... ok
+test_sort_by_issue (__main__.TestBatchPDFProcessor.test_sort_by_issue)
+Test sorting files by issue number. ... ok
+test_database_many_files (__main__.TestBoundaryConditions.test_database_many_files)
+Test database with many file entries. ... ok
+test_file_scanner_large_directory (__main__.TestBoundaryConditions.test_file_scanner_large_directory)
+Test file scanner with many files. ... ok
+test_metadata_cache_overflow (__main__.TestBoundaryConditions.test_metadata_cache_overflow)
+Test metadata cache handles overflow correctly. ... skipped 'MetadataCache is an internal class'
+test_normalizer_deeply_nested_path (__main__.TestBoundaryConditions.test_normalizer_deeply_nested_path)
+Test normalizer with deeply nested path components. ... ok
+test_normalizer_numbers_boundary (__main__.TestBoundaryConditions.test_normalizer_numbers_boundary)
+Test normalizer with boundary number values. ... ok
+test_normalizer_very_long_filename (__main__.TestBoundaryConditions.test_normalizer_very_long_filename)
+Test normalizer with extremely long filename. ... ok
+test_operation_queue_many_operations (__main__.TestBoundaryConditions.test_operation_queue_many_operations)
+Test operation queue with many operations. ... ERROR
+test_all_short_options_exist (__main__.TestCLIOptions.test_all_short_options_exist)
+Test that all major options have short versions. ... ok
+test_boolean_flags (__main__.TestCLIOptions.test_boolean_flags)
+Test all boolean flags. ... ok
+test_format_conversion_options_in_help (__main__.TestCLIOptions.test_format_conversion_options_in_help)
+Test format conversion options appear in help. ... ok
+test_grouping_method_argument (__main__.TestCLIOptions.test_grouping_method_argument)
+Test grouping method argument. ... ok
+test_mode_argument (__main__.TestCLIOptions.test_mode_argument)
+Test mode argument options. ... ok
+test_normalization_args (__main__.TestCLIOptions.test_normalization_args)
+Test normalization-related arguments. ... ok
+test_required_arguments (__main__.TestCLIOptions.test_required_arguments)
+Test that required arguments are enforced. ... usage: test_comic_sorter.py [-h] --source SOURCE --destination DESTINATION
+                            [--config FILE]
+                            [--mode {move,copy,rename,decrypt,convert}]
+                            [--demo] [--threshold N]
+                            [--grouping-method {simple,union_find,word_based}]
+                            [--verbose] [--max-workers N] [--dedupe]
+                            [--min-size BYTES] [--no-progress]
+                            [--use-checkpoints] [--convert-format EXT]
+                            [--resolve-format-dupes]
+                            [--format-archive-dir DIR] [--translate]
+                            [--no-translate] [--move-numbers-to-end]
+                            [--no-move-numbers] [--no-remove-leading-numbers]
+                            [--no-replace-special-chars]
+                            [--no-collapse-underscores] [--ext-rename]
+                            [--password PASS] [--prune-empty]
+                            [--no-prune-empty] [--include-singletons]
+                            [--executor-type {auto,process,thread}]
+                            [--cache-normalizations] [--no-cache] [--version]
+test_comic_sorter.py: error: the following arguments are required: --source/-s, --destination/-d
+ok
+test_source_destination_args (__main__.TestCLIOptions.test_source_destination_args)
+Test source and destination arguments. ... ok
+test_threshold_argument (__main__.TestCLIOptions.test_threshold_argument)
+Test threshold argument. ... ok
+test_create_comicinfo_xml (__main__.TestComicInfoGenerator.test_create_comicinfo_xml)
+Test creating ComicInfo.xml content. ... ok
+test_force_regenerate_comicinfo (__main__.TestComicInfoGenerator.test_force_regenerate_comicinfo)
+Test force regeneration of ComicInfo.xml. ... ok
+test_generate_comicinfo_for_cbz (__main__.TestComicInfoGenerator.test_generate_comicinfo_for_cbz)
+Test generating ComicInfo.xml for CBZ file. ... ok
+test_skip_if_comicinfo_exists (__main__.TestComicInfoGenerator.test_skip_if_comicinfo_exists)
+Test that existing ComicInfo.xml is not overwritten. ... ok
+test_concurrent_normalization (__main__.TestConcurrency.test_concurrent_normalization)
+Test concurrent filename normalization. ... ok
+test_metadata_cache_concurrent (__main__.TestConcurrentOperations.test_metadata_cache_concurrent)
+Test metadata cache with concurrent access. ... skipped 'MetadataCache is an internal class'
+test_normalizer_concurrent_access (__main__.TestConcurrentOperations.test_normalizer_concurrent_access)
+Test normalizer with concurrent access from multiple threads. ... ok
+test_load_default_config (__main__.TestConfig.test_load_default_config)
+Test loading default configuration. ... ok
+test_get_batch_processing_config (__main__.TestConfigHelperMethods.test_get_batch_processing_config)
+Test get_batch_processing_config helper method. ... ok
+test_get_comicinfo_config (__main__.TestConfigHelperMethods.test_get_comicinfo_config)
+Test get_comicinfo_config helper method. ... ok
+test_get_operation_history_config (__main__.TestConfigHelperMethods.test_get_operation_history_config)
+Test get_operation_history_config helper method. ... ok
+test_get_operation_logging_config (__main__.TestConfigHelperMethods.test_get_operation_logging_config)
+Test get_operation_logging_config helper method. ... ok
+test_get_operation_queue_config (__main__.TestConfigHelperMethods.test_get_operation_queue_config)
+Test get_operation_queue_config helper method. ... ok
+test_get_pdf_conversion_config (__main__.TestConfigHelperMethods.test_get_pdf_conversion_config)
+Test get_pdf_conversion_config helper method. ... ok
+test_get_profiles_config (__main__.TestConfigHelperMethods.test_get_profiles_config)
+Test get_profiles_config helper method. ... ok
+test_get_statistics_config (__main__.TestConfigHelperMethods.test_get_statistics_config)
+Test get_statistics_config helper method. ... ok
+test_config_accepts_format_conversion_args (__main__.TestConfigIntegration.test_config_accepts_format_conversion_args)
+Test Config properly handles format conversion CLI args. ... ok
+test_cannot_delete_default (__main__.TestConfigurationManager.test_cannot_delete_default)
+Test that default profile cannot be deleted. ... ERROR:root:Cannot delete default profile
+ok
+test_create_profile (__main__.TestConfigurationManager.test_create_profile)
+Test creating a new profile. ... ok
+test_delete_profile (__main__.TestConfigurationManager.test_delete_profile)
+Test deleting a profile. ... ok
+test_export_profile (__main__.TestConfigurationManager.test_export_profile)
+Test exporting a profile. ... ok
+test_get_profile (__main__.TestConfigurationManager.test_get_profile)
+Test getting profile configuration. ... ok
+test_list_profiles (__main__.TestConfigurationManager.test_list_profiles)
+Test listing all profiles. ... ok
+test_manager_initialization (__main__.TestConfigurationManager.test_manager_initialization)
+Test manager initialization. ... ok
+test_switch_profile (__main__.TestConfigurationManager.test_switch_profile)
+Test switching between profiles. ... ok
+test_batch_processor_empty_directory (__main__.TestConsolidatedMethodsCornerCases.test_batch_processor_empty_directory)
+Test batch processor with empty directory. ... ok
+test_comicinfo_generator_invalid_file (__main__.TestConsolidatedMethodsCornerCases.test_comicinfo_generator_invalid_file)
+Test ComicInfo generation with invalid file. ... ERROR:root:Failed to generate ComicInfo.xml for invalid.cbz: [Errno 2] No such file or directory: 'C:\\Users\\ryair\\AppData\\Local\\Temp\\tmp2c9vfupo\\invalid.cbz'
+ok
+test_configuration_manager_delete_nonexistent (__main__.TestConsolidatedMethodsCornerCases.test_configuration_manager_delete_nonexistent)
+Test deleting nonexistent profile. ... ok
+test_database_add_file_invalid_path (__main__.TestConsolidatedMethodsCornerCases.test_database_add_file_invalid_path)
+Test database add_file with invalid path. ... FAIL
+test_duplicate_detector_compute_file_hash_nonexistent (__main__.TestConsolidatedMethodsCornerCases.test_duplicate_detector_compute_file_hash_nonexistent)
+Test compute_md5 with nonexistent file. ... WARNING:root:MD5 computation failed for nonexistent.txt: [Errno 2] No such file or directory: 'C:\\Users\\ryair\\AppData\\Local\\Temp\\tmp2jsvlyyu\\nonexistent.txt'
+ok
+test_duplicate_detector_compute_md5_backward_compat (__main__.TestConsolidatedMethodsCornerCases.test_duplicate_detector_compute_md5_backward_compat)
+Test compute_md5() method. ... ok
+test_format_converter_unsupported_conversion (__main__.TestConsolidatedMethodsCornerCases.test_format_converter_unsupported_conversion)
+Test format converter with unsupported format. ... ok
+test_metadata_extractor_corrupted_file (__main__.TestConsolidatedMethodsCornerCases.test_metadata_extractor_corrupted_file)
+Test metadata extraction from corrupted file. ... ok
+test_operation_history_undo_empty (__main__.TestConsolidatedMethodsCornerCases.test_operation_history_undo_empty)
+Test undo with empty history. ... ERROR
+test_operation_logger_invalid_path (__main__.TestConsolidatedMethodsCornerCases.test_operation_logger_invalid_path)
+Test operation logger with invalid log path. ... WARNING:root:Failed to write to log file <comic_sorter.Config object at 0x000001E22CCB4110>: expected str, bytes or os.PathLike object, not Config
+ok
+test_pdf_converter_with_missing_dependencies (__main__.TestConsolidatedMethodsCornerCases.test_pdf_converter_with_missing_dependencies)
+Test PDF converter handles missing dependencies gracefully. ... ok
+test_unsupported_format (__main__.TestCoverExtractor.test_unsupported_format)
+Test extraction from unsupported format. ... ok
+test_case_sensitivity (__main__.TestCrossPlatform.test_case_sensitivity)
+Test case sensitivity handling across platforms. ... ok
+test_line_endings (__main__.TestCrossPlatform.test_line_endings)
+Test handling of different line endings. ... ok
+test_path_separators (__main__.TestCrossPlatform.test_path_separators)
+Test handling of different path separators. ... ok
+test_add_and_search_file (__main__.TestDatabaseBackend.test_add_and_search_file)
+Test adding and searching for files. ... ok
+test_add_multiple_files (__main__.TestDatabaseBackend.test_add_multiple_files)
+Test adding multiple files to database. ... ok
+test_get_statistics (__main__.TestDatabaseBackend.test_get_statistics)
+Test retrieving database statistics. ... ok
+test_log_operation (__main__.TestDatabaseBackend.test_log_operation)
+Test logging operations to database. ... ok
+test_operation_log_multiple (__main__.TestDatabaseBackend.test_operation_log_multiple)
+Test logging multiple operations. ... ok
+test_search_nonexistent_file (__main__.TestDatabaseBackend.test_search_nonexistent_file)
+Test searching for non-existent file. ... ok
+test_compute_md5 (__main__.TestDuplicateDetector.test_compute_md5)
+Test MD5 hash computation. ... ok
+test_find_duplicates_with_different_sizes (__main__.TestDuplicateDetector.test_find_duplicates_with_different_sizes)
+Test that files with different sizes are not grouped. ... ok
+test_group_by_size (__main__.TestDuplicateDetector.test_group_by_size)
+Test grouping files by size. ... ok
+test_md5_consistency (__main__.TestDuplicateDetector.test_md5_consistency)
+Test MD5 hash consistency. ... ok
+test_decimal_numbers (__main__.TestEdgeCases.test_decimal_numbers)
+Test handling of decimal numbers. ... ok
+test_directory_traversal_attempt (__main__.TestEdgeCases.test_directory_traversal_attempt)
+Test that directory traversal characters are sanitized. ... ok
+test_empty_filename (__main__.TestEdgeCases.test_empty_filename)
+Test empty filename handling. ... ok
+test_filename_with_unicode (__main__.TestEdgeCases.test_filename_with_unicode)
+Test Unicode characters in filenames. ... ok
+test_large_number_padding (__main__.TestEdgeCases.test_large_number_padding)
+Test padding of large numbers. ... ok
+test_leading_zeros_preservation (__main__.TestEdgeCases.test_leading_zeros_preservation)
+Test that leading zeros are preserved correctly. ... ok
+test_mixed_separators (__main__.TestEdgeCases.test_mixed_separators)
+Test filename with mixed separators. ... ok
+test_negative_numbers (__main__.TestEdgeCases.test_negative_numbers)
+Test handling of negative numbers. ... ok
+test_numbers_at_various_positions (__main__.TestEdgeCases.test_numbers_at_various_positions)
+Test number handling at different positions. ... ok
+test_only_special_chars (__main__.TestEdgeCases.test_only_special_chars)
+Test filename with only special characters. ... ok
+test_path_length_limit (__main__.TestEdgeCases.test_path_length_limit)
+Test handling of path length limits. ... ok
+test_very_long_filename (__main__.TestEdgeCases.test_very_long_filename)
+Test handling of extremely long filenames. ... ok
+test_whitespace_only (__main__.TestEdgeCases.test_whitespace_only)
+Test filename with only whitespace. ... ok
+test_windows_reserved_names (__main__.TestEdgeCases.test_windows_reserved_names)
+Test Windows reserved filenames. ... ok
+test_corrupted_file_handling (__main__.TestErrorHandling.test_corrupted_file_handling)
+Test handling of corrupted files. ... ok
+test_empty_directory_handling (__main__.TestErrorHandling.test_empty_directory_handling)
+Test handling of empty directories. ... ok
+test_nonexistent_file_handling (__main__.TestErrorHandling.test_nonexistent_file_handling)
+Test handling of nonexistent files. ... WARNING:root:MD5 computation failed for nonexistent.cbz: [Errno 2] No such file or directory: 'C:\\Users\\ryair\\AppData\\Local\\Temp\\tmpj5014gfo\\nonexistent.cbz'
+ok
+test_permission_error_simulation (__main__.TestErrorHandling.test_permission_error_simulation)
+Test handling of permission errors. ... skipped 'Permission test not applicable on Windows'
+test_symlink_handling (__main__.TestErrorHandling.test_symlink_handling)
+Test handling of symbolic links. ... skipped 'Symlink test not applicable on Windows'
+test_grouping_methods (__main__.TestFileGrouperExtended.test_grouping_methods)
+Test different grouping methods. ... ok
+test_scan_finds_files (__main__.TestFileScanner.test_scan_finds_files)
+Test that scanner finds matching files. ... ok
+test_can_convert (__main__.TestFormatConverter.test_can_convert)
+Test conversion support detection. ... ok
+test_format_duplicate_detection (__main__.TestFormatConverter.test_format_duplicate_detection)
+Test detecting files with same name, different formats. ... ok
+test_end_to_end_grouping (__main__.TestIntegration.test_end_to_end_grouping)
+Test complete file grouping workflow. ... ok
+test_extract_different_formats (__main__.TestMetadataExtractor.test_extract_different_formats)
+Test extraction from different file formats. ... ok
+test_extract_from_nonexistent (__main__.TestMetadataExtractor.test_extract_from_nonexistent)
+Test extraction from non-existent file. ... ok
+test_extract_with_hash_in_filename (__main__.TestMetadataExtractor.test_extract_with_hash_in_filename)
+Test extraction from filename with # character. ... ok
+test_fallback_metadata (__main__.TestMetadataExtractor.test_fallback_metadata)
+Test fallback metadata extraction from filename. ... ok
+test_group_by_metadata (__main__.TestMetadataGrouping.test_group_by_metadata)
+Test grouping files by extracted metadata. ... ok
+test_consecutive_underscores_collapse (__main__.TestNormalizer.test_consecutive_underscores_collapse)
+Test that multiple underscores collapse to one. ... ok
+test_empty_after_normalization (__main__.TestNormalizer.test_empty_after_normalization)
+Test that empty results return 'file'. ... ok
+test_hash_replacement (__main__.TestNormalizer.test_hash_replacement)
+Test that # character is replaced with underscore. ... ok
+test_hash_with_numbers (__main__.TestNormalizer.test_hash_with_numbers)
+Test # followed by numbers is properly normalized. ... ok
+test_leading_trailing_underscores (__main__.TestNormalizer.test_leading_trailing_underscores)
+Test removal of leading/trailing underscores. ... ok
+test_move_numbers_to_end (__main__.TestNormalizer.test_move_numbers_to_end)
+Test number extraction and padding. ... ok
+test_multiple_special_chars (__main__.TestNormalizer.test_multiple_special_chars)
+Test multiple special characters in filename. ... ok
+test_normalize_simple (__main__.TestNormalizer.test_normalize_simple)
+Test basic filename normalization. ... ok
+test_normalize_special_chars (__main__.TestNormalizer.test_normalize_special_chars)
+Test special character replacement. ... ok
+test_normalize_with_numbers (__main__.TestNormalizer.test_normalize_with_numbers)
+Test number reordering and padding. ... ok
+test_sanitize_dir_name (__main__.TestNormalizer.test_sanitize_dir_name)
+Test directory name sanitization. ... ok
+test_single_letter_prefix_in_normalize_filename (__main__.TestNormalizer.test_single_letter_prefix_in_normalize_filename)
+Test single letter prefix removal in full normalization. ... ok
+test_single_letter_prefix_in_sanitize_dir_name (__main__.TestNormalizer.test_single_letter_prefix_in_sanitize_dir_name)
+Test single letter prefix removal in directory sanitization. ... ok
+test_single_letter_prefix_removal (__main__.TestNormalizer.test_single_letter_prefix_removal)
+Test removal of single letter prefixes. ... ok
+test_system_resource_detection (__main__.TestNormalizer.test_system_resource_detection)
+Test system resource auto-detection. ... ok
+test_duplicate_detector_empty_file_list (__main__.TestNullAndEmptyInputs.test_duplicate_detector_empty_file_list)
+Test duplicate detector with empty file list. ... ok
+test_file_scanner_nonexistent_directory (__main__.TestNullAndEmptyInputs.test_file_scanner_nonexistent_directory)
+Test file scanner with nonexistent directory. ... ok
+test_file_scanner_permission_denied (__main__.TestNullAndEmptyInputs.test_file_scanner_permission_denied)
+Test file scanner with permission denied (simulation). ... ok
+test_metadata_extractor_empty_file (__main__.TestNullAndEmptyInputs.test_metadata_extractor_empty_file)
+Test metadata extraction from empty file. ... ok
+test_normalizer_empty_string (__main__.TestNullAndEmptyInputs.test_normalizer_empty_string)
+Test normalizer with empty string. ... ok
+test_normalizer_special_chars_only (__main__.TestNullAndEmptyInputs.test_normalizer_special_chars_only)
+Test normalizer with only special characters. ... ok
+test_normalizer_unicode_edge_cases (__main__.TestNullAndEmptyInputs.test_normalizer_unicode_edge_cases)
+Test normalizer with various Unicode characters. ... ok
+test_normalizer_whitespace_only (__main__.TestNullAndEmptyInputs.test_normalizer_whitespace_only)
+Test normalizer with whitespace-only string. ... ok
+test_series_detector_empty_filename (__main__.TestNullAndEmptyInputs.test_series_detector_empty_filename)
+Test series detector with empty filename. ... ok
+test_series_detector_no_pattern_match (__main__.TestNullAndEmptyInputs.test_series_detector_no_pattern_match)
+Test series detector with random text. ... ok
+test_clear_history (__main__.TestOperationHistory.test_clear_history)
+Test clearing history. ... ok
+test_get_history (__main__.TestOperationHistory.test_get_history)
+Test retrieving history. ... ok
+test_history_initialization (__main__.TestOperationHistory.test_history_initialization)
+Test history initialization. ... ok
+test_history_persistence (__main__.TestOperationHistory.test_history_persistence)
+Test history saves and loads from file. ... ok
+test_record_operation (__main__.TestOperationHistory.test_record_operation)
+Test recording operations. ... ok
+test_undo_copy_operation (__main__.TestOperationHistory.test_undo_copy_operation)
+Test undoing a copy operation. ... ok
+test_undo_move_operation (__main__.TestOperationHistory.test_undo_move_operation)
+Test undoing a move operation. ... ok
+test_get_statistics (__main__.TestOperationLogger.test_get_statistics)
+Test statistics calculation. ... ok
+test_log_operation_json_format (__main__.TestOperationLogger.test_log_operation_json_format)
+Test logging operations in JSON format. ... ok
+test_log_operation_text_format (__main__.TestOperationLogger.test_log_operation_text_format)
+Test logging operations in text format. ... ok
+test_logger_initialization (__main__.TestOperationLogger.test_logger_initialization)
+Test logger initialization in text mode. ... ok
+test_save_summary (__main__.TestOperationLogger.test_save_summary)
+Test summary file generation. ... ok
+test_add_operation (__main__.TestOperationPreview.test_add_operation)
+Test adding operations to preview. ... ok
+test_generate_report (__main__.TestOperationPreview.test_generate_report)
+Test report generation. ... ok
+test_get_statistics (__main__.TestOperationPreview.test_get_statistics)
+Test statistics calculation. ... ok
+test_preview_initialization (__main__.TestOperationPreview.test_preview_initialization)
+Test preview initialization. ... ok
+test_add_operation (__main__.TestOperationQueue.test_add_operation)
+Test adding operations to queue. ... ok
+test_clear_queue (__main__.TestOperationQueue.test_clear_queue)
+Test clearing queue. ... ok
+test_execute_actual_operations (__main__.TestOperationQueue.test_execute_actual_operations)
+Test actual execution of operations. ... ok
+test_execute_dry_run (__main__.TestOperationQueue.test_execute_dry_run)
+Test dry-run execution. ... ok
+test_get_status (__main__.TestOperationQueue.test_get_status)
+Test getting queue status. ... ok
+test_priority_sorting (__main__.TestOperationQueue.test_priority_sorting)
+Test queue sorts by priority. ... ok
+test_queue_initialization (__main__.TestOperationQueue.test_queue_initialization)
+Test queue initialization. ... ok
+test_cbr_creation_from_images (__main__.TestPDFToCBRConverter.test_cbr_creation_from_images)
+Test creating CBR from image files. ... ok
+test_cbr_file_naming (__main__.TestPDFToCBRConverter.test_cbr_file_naming)
+Test CBR file naming conventions. ... ok
+test_convert_incomplete_with_override (__main__.TestPDFToCBRConverter.test_convert_incomplete_with_override)
+Test converting incomplete series when override flag set. ... WARNING:root:Warning: Series has gaps at chapters [2], but converting anyway.
+ok
+test_convert_series_empty_list (__main__.TestPDFToCBRConverter.test_convert_series_empty_list)
+Test converting empty PDF list returns error. ... ERROR:root:No PDF files provided
+ok
+test_converter_initialization (__main__.TestPDFToCBRConverter.test_converter_initialization)
+Test converter initializes correctly. ... ok
+test_detect_complete_series (__main__.TestPDFToCBRConverter.test_detect_complete_series)
+Test detection of complete series. ... ERROR:root:No images extracted from PDFs
+ok
+test_detect_incomplete_series (__main__.TestPDFToCBRConverter.test_detect_incomplete_series)
+Test detection of incomplete series with gaps. ... WARNING:root:Incomplete series: missing chapters [2]. Found issues [1, 3, 4]. Skipping conversion.
+ok
+test_deeply_nested_directories (__main__.TestPerformance.test_deeply_nested_directories)
+Test handling of deeply nested directory structures. ... ok
+test_large_file_collection (__main__.TestPerformance.test_large_file_collection)
+Test handling of large number of files (100+ files). ... ok
+test_normalization_caching_performance (__main__.TestPerformance.test_normalization_caching_performance)
+Test that normalization caching improves performance. ... ok
+test_get_current_stats (__main__.TestProcessingStatistics.test_get_current_stats)
+Test getting current statistics. ... ok
+test_print_summary (__main__.TestProcessingStatistics.test_print_summary)
+Test summary printing. ... ok
+test_record_file_failure (__main__.TestProcessingStatistics.test_record_file_failure)
+Test recording failed file processing. ... ok
+test_record_file_success (__main__.TestProcessingStatistics.test_record_file_success)
+Test recording successful file processing. ... ok
+test_statistics_initialization (__main__.TestProcessingStatistics.test_statistics_initialization)
+Test statistics initialization. ... ok
+test_memory_based_worker_limit (__main__.TestResourceDetection.test_memory_based_worker_limit)
+Test that worker count respects memory constraints. ... ok
+test_optimal_worker_calculation (__main__.TestResourceDetection.test_optimal_worker_calculation)
+Test that optimal worker count is calculated correctly. ... ok
+test_safe_operation_log_levels (__main__.TestSafeOperationWrapper.test_safe_operation_log_levels)
+Test safe_operation respects different log levels. ... ERROR:root:Error test: Test exception
+WARNING:root:Warning test: Test exception
+ok
+test_safe_operation_success (__main__.TestSafeOperationWrapper.test_safe_operation_success)
+Test safe_operation with successful operation. ... ok
+test_safe_operation_with_complex_return (__main__.TestSafeOperationWrapper.test_safe_operation_with_complex_return)
+Test safe_operation with complex return value. ... ok
+test_safe_operation_with_dict_default (__main__.TestSafeOperationWrapper.test_safe_operation_with_dict_default)
+Test safe_operation returns empty dict as default. ... ERROR:root:Test: 'Test key error'
+ok
+test_safe_operation_with_exception (__main__.TestSafeOperationWrapper.test_safe_operation_with_exception)
+Test safe_operation catches and returns default on exception. ... ERROR:root:Expected failure: Intentional failure
+ok
+test_safe_operation_with_lambda (__main__.TestSafeOperationWrapper.test_safe_operation_with_lambda)
+Test safe_operation with lambda function. ... ok
+test_safe_operation_with_list_default (__main__.TestSafeOperationWrapper.test_safe_operation_with_list_default)
+Test safe_operation returns empty list as default. ... ERROR:root:Test: Test index error
+ok
+test_safe_operation_with_none_default (__main__.TestSafeOperationWrapper.test_safe_operation_with_none_default)
+Test safe_operation returns None as default. ... ERROR:root:Test: Test error
+ok
+test_detect_various_patterns (__main__.TestSmartSeriesDetector.test_detect_various_patterns)
+Test detection of various naming patterns. ... ok
+test_format_standard_name (__main__.TestSmartSeriesDetector.test_format_standard_name)
+Test standardized name generation. ... ok
+test_no_pattern_match (__main__.TestSmartSeriesDetector.test_no_pattern_match)
+Test fallback when no pattern matches. ... ok
+test_volume_issue_detection (__main__.TestSmartSeriesDetector.test_volume_issue_detection)
+Test detection of volume and issue numbers. ... ok
+test_year_detection (__main__.TestSmartSeriesDetector.test_year_detection)
+Test detection of year in filename. ... ok
+test_yaml_format_conversion_defaults (__main__.TestYAMLConfig.test_yaml_format_conversion_defaults)
+Test YAML format conversion defaults are correct. ... ok
+test_yaml_has_all_v16_options (__main__.TestYAMLConfig.test_yaml_has_all_v16_options)
+Test that YAML config includes all v1.6.0 options. ... ok
+test_batch_processing_config (__main__.TestYAMLConfigExtended.test_batch_processing_config)
+Test batch processing configuration exists. ... ok
+test_comicinfo_config (__main__.TestYAMLConfigExtended.test_comicinfo_config)
+Test ComicInfo configuration exists. ... ok
+test_operation_history_config (__main__.TestYAMLConfigExtended.test_operation_history_config)
+Test operation history configuration exists. ... ok
+test_operation_logging_config (__main__.TestYAMLConfigExtended.test_operation_logging_config)
+Test operation logging configuration exists. ... ok
+test_operation_queue_config (__main__.TestYAMLConfigExtended.test_operation_queue_config)
+Test operation queue configuration exists. ... ok
+test_pdf_conversion_config (__main__.TestYAMLConfigExtended.test_pdf_conversion_config)
+Test PDF conversion configuration exists. ... ok
+test_profiles_config (__main__.TestYAMLConfigExtended.test_profiles_config)
+Test profiles configuration exists. ... ok
+test_statistics_config (__main__.TestYAMLConfigExtended.test_statistics_config)
+Test statistics configuration exists. ... ok
+
+======================================================================
+ERROR: test_operation_queue_many_operations (__main__.TestBoundaryConditions.test_operation_queue_many_operations)
+Test operation queue with many operations.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:\Users\ryair\OneDrive - Intel Corporation\Documents\MyScripts\Scripts.SortComics\tests\test_comic_sorter.py", line 3012, in test_operation_queue_many_operations
+    queue.add({
+    ~~~~~~~~~^^
+        'type': 'move',
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        'priority': i % 5
+        ^^^^^^^^^^^^^^^^^
+    })
+    ^^
+TypeError: OperationQueue.add() missing 2 required positional arguments: 'source' and 'destination'
+
+======================================================================
+ERROR: test_operation_history_undo_empty (__main__.TestConsolidatedMethodsCornerCases.test_operation_history_undo_empty)
+Test undo with empty history.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:\Users\ryair\OneDrive - Intel Corporation\Documents\MyScripts\Scripts.SortComics\tests\test_comic_sorter.py", line 2802, in test_operation_history_undo_empty
+    history = OperationHistory(self.config, history_dir)
+  File "c:\Users\ryair\OneDrive - Intel Corporation\Documents\MyScripts\Scripts.SortComics\comic_sorter.py", line 3733, in __init__
+    self._load_history()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "c:\Users\ryair\OneDrive - Intel Corporation\Documents\MyScripts\Scripts.SortComics\comic_sorter.py", line 3737, in _load_history
+    if self.history_file.exists():
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Config' object has no attribute 'exists'
+
+======================================================================
+FAIL: test_database_add_file_invalid_path (__main__.TestConsolidatedMethodsCornerCases.test_database_add_file_invalid_path)
+Test database add_file with invalid path.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:\Users\ryair\OneDrive - Intel Corporation\Documents\MyScripts\Scripts.SortComics\tests\test_comic_sorter.py", line 2760, in test_database_add_file_invalid_path
+    self.assertFalse(result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 1 is not false
+
+----------------------------------------------------------------------
+Ran 189 tests in 14.591s
+
+FAILED (failures=1, errors=2, skipped=4)
+======================================================================
+Comic Sorter - Comprehensive Test Suite
+======================================================================
+
+
+======================================================================
+Test Summary
+======================================================================
+Tests run: 189
+Successes: 186
+Failures: 1
+Errors: 2
+Skipped: 4
+

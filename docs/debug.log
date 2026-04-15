@@ -1,0 +1,5 @@
+[1125/203640.522:ERROR:ui\base\resource\resource_bundle.cc:1075] Failed to load C:\Program Files\Microsoft VS Code\chrome_100_percent.pak
+Some features may not be available.
+[1125/203640.526:WARNING:ui\base\resource\resource_bundle.cc:494] locale_file_path.empty() for locale 
+[1125/203640.526:ERROR:ui\base\resource\resource_bundle.cc:1075] Failed to load C:\Program Files\Microsoft VS Code\resources.pak
+Some features may not be available.

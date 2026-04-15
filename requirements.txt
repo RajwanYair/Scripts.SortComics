@@ -1,0 +1,11 @@
+# Comic Book Sorter v3.0.0 - Core Dependencies  
+  
+pydantic>=2.0.0  
+pydantic-settings>=2.0.0  
+tomli>=2.0.1; python_version<'3.11'  
+aiosqlite>=0.19.0  
+tqdm>=4.65.0  
+pikepdf>=8.0.0  
+pillow>=10.0.0  
+img2pdf>=0.5.0  
+cachetools>=5.3.0 

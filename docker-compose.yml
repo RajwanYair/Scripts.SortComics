@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: comic-sorter-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - API_TITLE=Comic Book Sorter API
+      - API_VERSION=2.1.0
+      - DEBUG=false
+      - UPLOAD_DIR=/app/uploads
+      - TEMP_DIR=/app/temp
+      - ALLOW_ORIGINS=http://localhost,http://localhost:3000,http://frontend
+    volumes:
+      # Mount comic sorter config
+      - ./comic_sorter_config.yaml:/app/comic_sorter_config.yaml:ro
+      # Mount comic_sorter.py
+      - ./comic_sorter.py:/app/comic_sorter.py:ro
+      # Persistent uploads
+      - backend-uploads:/app/uploads
+      # Persistent temp
+      - backend-temp:/app/temp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - comic-sorter-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: comic-sorter-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks:
+      - comic-sorter-network
+
+volumes:
+  backend-uploads:
+    driver: local
+  backend-temp:
+    driver: local
+
+networks:
+  comic-sorter-network:
+    driver: bridge
